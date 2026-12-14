@@ -1,5 +1,7 @@
 # zscrape3
 
+> **Development environment (agent context):** This repo was previously on the Windows Desktop and is now developed in Ubuntu under WSL 2 from `~/projects/other_websites/zscrape3`. Run local development commands from WSL.
+
 Video URL manager: paste messy text containing links, an LLM (GPT-5.6 Luna via LangGraph) extracts the URLs, yt-dlp pulls metadata for each, and results are organized into folders backed by Supabase (Postgres). Videos can then be downloaded to disk with live progress tracking. A password-gated **admin workspace** provides a second, private set of folders that only the admin can see.
 
 Two services — `backend` (FastAPI) and `frontendweb` (Next.js) — normally run together via `docker-compose.yml`. See [`AGENTS.md`](./AGENTS.md) for commands, environment setup, and a full architecture write-up (including the YouTube/Instagram anti-bot workarounds).
