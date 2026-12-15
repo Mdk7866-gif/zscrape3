@@ -7,7 +7,7 @@
 --
 -- Run this once in the Supabase SQL editor. There is no migration tooling in
 -- this repo, so schema changes are applied out of band and mirrored back into
--- zscrape3_database.sql / backend/zscrape3database.dbml.
+-- zscrape3_database.sql.
 
 ALTER TABLE public.folders
   ADD COLUMN IF NOT EXISTS is_admin boolean NOT NULL DEFAULT false;

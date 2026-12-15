@@ -4,14 +4,14 @@
 
 ## Schema and rollout
 
-[zscrape3_database.sql](../zscrape3_database.sql) is a **context snapshot, not executable setup SQL**. It contains a `USER-DEFINED` status type, not the enum definition. The migrations modify existing tables; they do not bootstrap an empty project. No `backend/zscrape3database.dbml` is present in this checkout despite older references.
+[zscrape3_database.sql](../zscrape3_database.sql) is a **context snapshot, not executable setup SQL**. It contains a `USER-DEFINED` status type, not the enum definition. The migrations modify existing tables; they do not bootstrap an empty project. Maintain only this SQL snapshot. Generate diagrams locally from it on request; do not commit or maintain a separate diagram model.
 
 For an authorized rollout, compare the target schema with the snapshot and route requirements. Apply applicable hand-written SQL manually in the Supabase SQL editor, in order, **before** dependent code runs (including automatic dev reloads):
 
 1. [001](../migrations/001_add_folders_is_admin.sql) adds the workspace flag, defaulting existing folders to public, and the workspace/creation-time index.
 2. [002](../migrations/002_add_folder_activity.sql) adds `last_activity` with a creation default and fills nulls. It assumes `updated_at` already exists; it doesn't reconstruct prior activity.
 
-There is no ORM or automatic migration runner. For schema changes, keep the migration, final SQL snapshot, affected models/routes and this guide aligned in the same task. Mirror the final schema in the DBML source if available; flag missing sources rather than inventing constraints. Browser-only state belongs in [downloads](downloads.md), never in new SQL columns.
+There is no ORM or automatic migration runner. For schema changes, keep the migration, final SQL snapshot, affected models/routes and this guide aligned in the same task. Flag unverified constraints rather than inventing them. Browser-only state belongs in [downloads](downloads.md), never in new SQL columns.
 
 ## What the code relies on
 
